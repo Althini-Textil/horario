@@ -1,6 +1,7 @@
 from datetime import date, timedelta
+from pyscript import document
 
-# Fecha de inicio: lunes de la Semana 1.
+# La Semana 1 comienza el lunes 21 de diciembre de 2026.
 FECHA_INICIO = date(2026, 12, 21)
 
 HORARIOS = [
@@ -22,7 +23,7 @@ HORARIOS = [
 ]
 
 def obtener_horario(hoy=None):
-    """Calcula la semana actual y devuelve las tareas correspondientes."""
+    """Calcula la semana actual y devuelve sus fechas y responsabilidades."""
     if hoy is None:
         hoy = date.today()
 
@@ -36,24 +37,9 @@ def obtener_horario(hoy=None):
     return numero_semana, inicio, fin, HORARIOS[posicion]
 
 
-def mostrar_horario_terminal():
+def mostrar_horario():
     numero, inicio, fin, horario = obtener_horario()
-    print("=" * 35)
-    print("       HORARIO FAMILIAR")
-    print("=" * 35)
-    print(f"\\nSEMANA {numero}")
-    print(f"Del {inicio} al {fin}\\n")
 
-    for persona, tarea in horario.items():
-        print(f"{persona}: {tarea}")
-
-    print("\\nHorario automático de solo lectura")
-
-
-def mostrar_horario_web():
-    from pyscript import document
-
-    numero, inicio, fin, horario = obtener_horario()
     document.querySelector("#week-number").innerText = f"Semana {numero}"
     document.querySelector("#week-dates").innerText = (
         f"{inicio.strftime('%d/%m/%Y')} — {fin.strftime('%d/%m/%Y')}"
@@ -88,12 +74,8 @@ def mostrar_horario_web():
         contenedor.appendChild(tarjeta)
 
     document.querySelector("#status").innerText = (
-        "La rotación se actualiza automáticamente cada lunes."
+        "La rotación se calcula automáticamente según la fecha actual."
     )
 
 
-if __name__ == "__main__":
-    try:
-        mostrar_horario_web()
-    except ImportError:
-        mostrar_horario_terminal()
+mostrar_horario()
