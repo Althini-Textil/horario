@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Horario familiar con rotación automática cada tres semanas.">
+  <title>Horario Familiar</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="brand-mark">HF</div>
+      <div>
+        <p class="eyebrow">ORGANIZACIÓN DEL HOGAR</p>
+        <h1>Horario familiar</h1>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">DISTRIBUCIÓN ACTUAL</p>
+      <h2 id="week-number">Calculando semana…</h2>
+      <p id="week-dates" class="date-range">Cargando fechas…</p>
+    </section>
+
+    <section class="schedule-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RESPONSABILIDADES</p>
+          <h2>¿A quién le toca?</h2>
+        </div>
+        <span class="readonly">Solo lectura</span>
+      </div>
+      <div id="people" class="people-list">
+        <p class="loading">Cargando el horario…</p>
+      </div>
+    </section>
+
+    <section class="cycle-note">
+      <div class="cycle-icon">↻</div>
+      <div>
+        <h3>Rotación de 3 semanas</h3>
+        <p>Al terminar la tercera semana, el ciclo vuelve a comenzar. Cada persona pasa por lavar los platos, botar la basura y descansar.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p id="status">El horario se calcula usando la fecha actual.</p>
+      <p>Hecho para la familia · Horario automático</p>
+    </footer>
+  </main>
+  <script type="py" src="./main.py"></script>
+</body>
+</html>
